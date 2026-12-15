@@ -45,6 +45,8 @@ https://github.com/user-attachments/assets/45520884-6dec-4de6-835a-070d9e9fe9cc
 
 # LidocaineShop · Katalog offline
 
+[Licencja GPL-2.0-or-later](LICENSE) · [Autorstwo i licencje zewnętrzne](NOTICES.md) · [Sumy kontrolne](SHA256SUMS) · [Spis plików źródłowych](SOURCE.md)
+
 Pobierz katalog LidocaineShop na urządzenie, odłącz internet i otwórz zapisane artykuły, karty katalogowe oraz atlas modeli. Wystarczy jeden format dobrany do urządzenia. Zamówienia, płatności i konto klienta obsługuje sklep internetowy.
 
 **[Wszystkie pliki wydania](https://github.com/Organic-Chemistry-Alpha/lidocaineshop-offline-catalogs/releases/tag/v2026.12.15)** · [Instrukcja instalacji PDF](Katalogi-offline-instrukcja-1.1.pdf) · [Sumy SHA-256 pakietów](SHA256SUMS.txt) · [Wycena wykonania przez firmę](WYCENA.md)
