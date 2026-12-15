@@ -1,0 +1,9 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201d17"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LidocaineShop · Czytnik offline</title><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="app.css"></head>
+<body><main><h1>LidocaineShop</h1><p>Czytnik offline · produkty, artykuły i atlas cząsteczek</p>
+<details id="setup" open><summary>Instalacja i aktualizacja</summary><p>iPhone: w Safari wybierz „Udostępnij” → „Do ekranu początkowego”. Android: w menu Chrome wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p><p>Otwórz czytnik z ikony. Pobierz wydanie i poczekaj na potwierdzenie zapisu, zanim odłączysz internet.</p><button disabled id="sync">Pobierz wydanie offline</button></details>
+<p id="status" role="status">Uruchamianie…</p>
+<section hidden id="catalog"><label for="q">Szukaj nazwy, numeru CAS lub tytułu</label><input id="q" type="search" autocomplete="off"><p id="count" aria-live="polite"></p><ul id="results"></ul><button id="more" hidden>Pokaż więcej</button></section>
+<article hidden id="detail"><button id="back">← Wyniki</button><h2 id="title"></h2><p id="kind"></p><canvas id="model" width="520" height="300" hidden aria-label="Model cząsteczki"></canvas><p hidden id="hint">Przeciągnij, aby obrócić model przestrzenny.</p><p id="body"></p></article>
+<noscript>Włącz JavaScript, aby zapisać treść lokalnie.</noscript></main><script src="reader.js" defer></script></body></html>
