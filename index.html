@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141813">
+  <title>Katalog offline · LidocaineShop</title>
+  <style>
+    :root{font:100%/1.5 "Segoe UI",system-ui,sans-serif;color:#f6f0df;background:#141813;--gold:#e5ca86;--muted:#c0c3b4;--line:#444b3e}
+    *{box-sizing:border-box}
+    body{margin:0}
+    main{max-width:72rem;margin:auto;padding:clamp(1rem,3.8vw,3rem)}
+    header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-bottom:clamp(1.7rem,5vw,4rem)}
+    .brand{font-weight:650;letter-spacing:.015em}
+    .languages{display:flex;align-items:center;gap:.15rem;background:#20261f;border:1px solid var(--line);border-radius:1.75rem;padding:.2rem}
+    a{color:inherit;text-underline-offset:.25em}
+    .languages a{display:grid;place-items:center;min-height:42px;padding:0 .9rem;border-radius:1.5rem;color:var(--muted);font-weight:600;text-decoration:none}
+    .languages a[aria-current="true"]{background:var(--gold);color:#252016}
+    h1{font:normal clamp(2.35rem,6.6vw,5.25rem)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:0 0 1.15rem}
+    .player{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080b09;border:1px solid var(--line);border-radius:10px}
+    .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.4rem;margin:1rem 0 1.6rem}
+    button{min-height:44px;background:var(--gold);color:#282316;border:0;border-radius:6px;padding:.6rem 1rem;line-height:1.4;cursor:pointer;font-family:inherit;font-weight:650;font-size:1rem}
+    .actions a,footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+    footer{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;padding-top:.45rem;border-top:1px solid var(--line)}
+    a:hover{color:#fff4ce}
+    :focus-visible{outline:2px solid #fff3bf;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand">LidocaineShop</span>
+      <nav class="languages" id="language-nav" aria-label="Język filmu">
+        <a href="#pl" lang="pl" hreflang="pl" id="language-pl" aria-current="true">Polski</a>
+        <a href="#en" lang="en" hreflang="en" id="language-en">English</a>
+      </nav>
+    </header>
+    <h1 id="heading">Katalog offline</h1>
+    <video id="film" class="player" width="1280" height="720" autoplay muted playsinline loop controls preload="metadata" aria-labelledby="heading"></video>
+    <div class="actions">
+      <button id="sound" type="button">Włącz dźwięk</button>
+      <a id="direct" href="media/catalog-pl.mp4">Otwórz plik MP4</a>
+    </div>
+    <footer>
+      <a href="https://github.com/Organic-Chemistry-Alpha/lidocaineshop-offline-catalogs" id="repository">Repozytorium GitHub</a>
+      <a href="https://lidocaineshop.com/wp-content/plugins/oca-public-reader-20261215/index.html" id="reader">Oficjalny czytnik PWA</a>
+    </footer>
+    <noscript><p><a href="media/catalog-pl.mp4">Film po polsku (MP4)</a> · <a href="media/catalog-en.mp4" lang="en">English film (MP4)</a></p></noscript>
+  </main>
+  <script>
+    'use strict';
+    const films = {
+      pl: {heading:'Katalog offline', nav:'Język filmu', audioOn:'Włącz dźwięk', audioOff:'Wycisz', direct:'Otwórz plik MP4', repository:'Repozytorium GitHub', reader:'Oficjalny czytnik PWA', src:'media/catalog-pl.mp4'},
+      en: {heading:'Offline catalog', nav:'Video language', audioOn:'Turn sound on', audioOff:'Mute', direct:'Open the MP4 file', repository:'GitHub repository', reader:'Official PWA reader', src:'media/catalog-en.mp4'}
+    };
+    const byId = id => document.getElementById(id);
+    const video = byId('film');
+    const sound = byId('sound');
+    let language;
+    let resumeAt = 0;
+    function updateSoundLabel() {
+      if (language) sound.textContent = video.muted || video.volume === 0 ? films[language].audioOn : films[language].audioOff;
+    }
+    function selectFilm() {
+      const next = location.hash.toLowerCase() === '#en' ? 'en' : 'pl';
+      if (next === language) return;
+      const resume = !language || !video.paused;
+      resumeAt = video.currentTime || 0;
+      language = next;
+      const copy = films[next];
+      document.documentElement.lang = next;
+      document.title = copy.heading + ' · LidocaineShop';
+      for (const id of ['heading','direct','repository','reader']) byId(id).textContent = copy[id];
+      byId('language-nav').setAttribute('aria-label',copy.nav);
+      for (const code of Object.keys(films)) {
+        const link = byId('language-' + code);
+        if (code === language) link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      }
+      byId('direct').href = copy.src;
+      updateSoundLabel();
+      video.autoplay = resume;
+      video.src = copy.src;
+      video.load();
+      if (resume) video.play().catch(() => {});
+    }
+    video.addEventListener('loadedmetadata', () => {
+      if (resumeAt && Number.isFinite(video.duration) && resumeAt < video.duration) video.currentTime = resumeAt;
+    });
+    sound.addEventListener('click', () => {
+      if (video.volume === 0 || video.muted) {
+        video.muted = false;
+        if (video.volume === 0) video.volume = 1;
+      } else {
+        video.muted = true;
+      }
+      updateSoundLabel();
+    });
+    video.addEventListener('volumechange',updateSoundLabel);
+    window.addEventListener('hashchange',selectFilm);
+    selectFilm();
+  </script>
+</body>
+</html>
