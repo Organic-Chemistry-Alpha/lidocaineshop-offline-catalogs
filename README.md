@@ -35,13 +35,13 @@ https://github.com/user-attachments/assets/45520884-6dec-4de6-835a-070d9e9fe9cc
 
 [![Polski przewodnik po katalogu offline. Pełna prezentacja odtwarzana w pętli.](media/catalog-pl.webp)](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#pl)
 
-[Odtwórz film po polsku](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#pl) · [Plik MP4](media/catalog-pl.mp4)
+[Odtwórz film po polsku · 1 min 44 s](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#pl) · [Plik MP4](media/catalog-pl.mp4)
 
 ### LidocaineShop · English video
 
 [![English walkthrough of the offline catalog. The full presentation plays on repeat.](media/catalog-en.webp)](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#en)
 
-[Play the English video](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#en) · [MP4 file](media/catalog-en.mp4)
+[Play the English video · 1 min 44 s](https://organic-chemistry-alpha.github.io/lidocaineshop-offline-catalogs/#en) · [MP4 file](media/catalog-en.mp4)
 
 # LidocaineShop · Katalog offline
 
